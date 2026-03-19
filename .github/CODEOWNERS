@@ -1,0 +1,12 @@
+# Core ownership rules
+* @sunyu
+
+# Main service
+/src/ @sunyu
+
+# API project
+/tools/CraneService.Api/ @sunyu
+
+# Scripts and docs
+/tools/scripts/ @sunyu
+/docs/ @sunyu

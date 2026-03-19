@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Operations / SRE Runbook
+    url: ./docs/operations/SRE-RUNBOOK.md
+    about: 先参考运行手册与故障排查清单

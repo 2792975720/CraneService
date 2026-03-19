@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk.Worker">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UserSecretsId>dotnet-CraneService-ad86d687-acff-4c46-9b17-1e12b0bd9dd4</UserSecretsId>
+    <!-- 关闭 NuGet 漏洞审计，避免 NU1900 警告 -->
+    <NuGetAudit>false</NuGetAudit>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Hosting" Version="10.0.5" />
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="9.0.0" />
+  </ItemGroup>
+
+  <!-- 排除子项目源码与其 obj/bin，避免被主项目默认编译项误包含 -->
+  <ItemGroup>
+    <Compile Remove="CraneService.Api\**\*.cs" />
+    <Compile Remove="CraneService.Api\**\obj\**\*.cs" />
+    <Compile Remove="CraneService.Api\**\bin\**\*.cs" />
+    <Compile Remove="tools\**\*.cs" />
+    <Compile Remove="tools\**\obj\**\*.cs" />
+    <Compile Remove="tools\**\bin\**\*.cs" />
+    <Compile Remove="tests\**\*.cs" />
+    <Compile Remove="tests\**\obj\**\*.cs" />
+    <Compile Remove="tests\**\bin\**\*.cs" />
+    <!-- 防止误生成的 TFM 目录被递归编译导致 AssemblyInfo 重复 -->
+    <Compile Remove="net10.0\**\*.cs" />
+  </ItemGroup>
+</Project>
